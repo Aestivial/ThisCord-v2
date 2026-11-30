@@ -1,0 +1,57 @@
+[package]
+name = "thiscord"
+version = "2.0.0"
+edition = "2024"
+license = "Apache-2.0"
+build = "scripts/build.rs"
+
+[workspace]
+
+[features]
+default = ["desktop"]
+desktop = ["dep:eframe"]
+terminal = ["dep:arboard", "dep:crossterm", "dep:ratatui"]
+
+[[bin]]
+name = "thiscord"
+path = "src/main.rs"
+required-features = ["desktop"]
+
+[[bin]]
+name = "thiscord-tui"
+path = "src/bin/thiscord-tui.rs"
+required-features = ["terminal"]
+
+[dependencies]
+anyhow = "1.0"
+arboard = { version = "3.4", default-features = false, optional = true }
+base64 = "0.22"
+bytes = "1.10"
+cpal = "0.16"
+crossterm = { version = "0.28", optional = true }
+eframe = { version = "0.31", default-features = false, features = ["default_fonts", "glow", "wayland", "x11"], optional = true }
+hex = "0.4"
+opus = "0.4"
+quinn = { version = "0.11", default-features = false, features = ["runtime-tokio", "rustls-ring"] }
+rand = "0.9"
+ratatui = { version = "0.29", default-features = false, features = ["crossterm"], optional = true }
+rcgen = { version = "0.14", default-features = false, features = ["crypto", "ring"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+socket2 = "0.6"
+thiserror = "2.0"
+tokio = { version = "1.47", features = ["io-util", "macros", "net", "rt-multi-thread", "sync", "time"] }
+uuid = { version = "1.18", features = ["v4", "serde"] }
+windows-sys = { version = "0.60", features = ["Win32_Foundation", "Win32_Media_Audio", "Win32_Security_Cryptography", "Win32_Storage_FileSystem", "Win32_System_Com", "Win32_UI_Input_KeyboardAndMouse"] }
+
+[dev-dependencies]
+tempfile = "3.21"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"

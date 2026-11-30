@@ -1,0 +1,13 @@
+/target/
+/dist/
+/dist-tui/
+/.tools/
+/.codex/
+/.claude/
+*.pdb
+*.log
+*.identity
+*.profile
+identity.json
+profile.json
+local-data/
