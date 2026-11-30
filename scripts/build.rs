@@ -89,7 +89,7 @@ fn windows_icon() -> Vec<u8> {
         let pixels = brand::icon_pixels(size);
         let stride = size as usize * 4;
         for row in pixels.chunks_exact(stride).rev() {
-            for rgba in row.chunks_exact(4) {
+            for rgba in row.as_chunks::<4>().0 {
                 images.extend([rgba[2], rgba[1], rgba[0], rgba[3]]);
             }
         }
